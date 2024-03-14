@@ -16,10 +16,12 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
-from shopapp.views import ProductAPIView
+from users.views import UserRegistrationAPIView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path("", include("frontend.urls")),
-    path('api/productlist', ProductAPIView.as_view())
+    path("", include('frontend.urls')),
+    path('api/shop/', include('shopapp.urls')),
+    path('users/', include('users.urls')),
+    path('api/auth/', include('rest_framework.urls')),
 ]
