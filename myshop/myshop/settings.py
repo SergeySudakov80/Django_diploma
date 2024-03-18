@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     'mptt',
     'rest_framework',
     'rest_framework.authtoken',
+    'rest_auth',
     'django_filters',
     'shopapp.apps.ShopappConfig',
     'users.apps.UsersConfig',
@@ -144,7 +145,6 @@ REST_FRAMEWORK = {
 
 # ACCOUNT_PASSWORD_MIN_LENGTH = 1
 AUTH_USER_MODEL = 'users.User'
-AUTH_PROFILE_MODULE = 'profiles.UserProfile'
-
-
+#AUTH_PROFILE_MODULE = 'profiles.UserProfile'
+# APPEND_SLASH=False
 
