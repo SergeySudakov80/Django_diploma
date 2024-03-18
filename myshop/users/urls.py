@@ -13,9 +13,9 @@ app_name = 'users'
 #     path('api/', include(routers.urls)),
 #     ]
 urlpatterns = [
-    path('auth/', include('rest_framework.urls')),
-    path("sign-up/", views.UserRegistrationAPIView.as_view(), name="create-user"),
-    path("", views.UserAPIView.as_view(), name="user-info"),
-    path("profile/", views.UserProfileAPIView.as_view(), name="user-profile"),
+    #path('auth/', include('rest_framework.urls')),
+    #path("sign-up/", views.UserRegistrationAPIView.as_view(), name="create-user"),
+    #path("", views.UserAPIView.as_view(), name="user-info"),
+    #path("profile/", views.UserProfileAPIView.as_view(), name="user-profile"),
     #path("profile/avatar/", views.UserAvatarAPIView.as_view(), name="user-avatar"),
 ]

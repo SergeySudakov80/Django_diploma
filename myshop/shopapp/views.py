@@ -18,7 +18,7 @@ from django_filters.rest_framework import DjangoFilterBackend
 class ProductViewSet(ModelViewSet):
     queryset = Product.objects.all()
     serializer_class = ProductSerializer
-    #permission_classes = (IsAuthenticated, )
+    permission_classes = (IsAuthenticatedOrReadOnly, )
     filter_backends = [
         SearchFilter,
         DjangoFilterBackend,

@@ -1,28 +1,22 @@
 from rest_framework import serializers
-from django.contrib.auth import authenticate
-from .models import User, Profile
+from rest_framework.authtoken.models import Token
+from django.contrib.auth import get_user_model, authenticate
+from rest_framework import serializers
+from .models import Profile, User
+
 
 class UserSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = User
-        fields = ['id', 'username', 'email',]
-
-class UserRegistrationSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = User
-        fields = ['id', 'username', 'email', 'password']
-        extra_kwargs = {'password': {'write_only': True}}
+    password = serializers.CharField(max_length=50, write_only=True)
     def create(self, validated_data):
-        return User.objects.create_user(**validated_data)
-
-class UserLoginSerializer(serializers.Serializer):
-    username = serializers.CharField()
-    password = serializers.CharField(write_only=True)
-    def validate(self, data):
-        user = authenticate(**data)
-        if user and user.is_active:
-            return user
-        raise serializers.ValidationError('Не верные учётные данные')
+        user = User.objects.create_user(
+            first_name=validated_data['first_name'],
+            username=validated_data['username'],
+            password=validated_data['password'],
+        )
+        return user
+    class Meta:
+        model = User
+        fields = ['first_name', 'username', 'password']
 
 class ProfileSerializer(UserSerializer):
     class Meta:

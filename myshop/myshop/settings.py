@@ -39,8 +39,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'mptt',
     'rest_framework',
-    # 'rest_framework_simplejwt',
-    # "rest_framework_simplejwt.token_blacklist",
+    'rest_framework.authtoken',
     'django_filters',
     'shopapp.apps.ShopappConfig',
     'users.apps.UsersConfig',
@@ -139,10 +138,13 @@ REST_FRAMEWORK = {
         'django_filters.rest_framework.DjangoFilterBackend',
     ],
     'DEFAULT_AUTHENTICATION_CLASSES': [
-            'rest_framework.authentication.SessionAuthentication',
-        ]
+            'rest_framework.authentication.TokenAuthentication',
+        ],
 }
 
 # ACCOUNT_PASSWORD_MIN_LENGTH = 1
 AUTH_USER_MODEL = 'users.User'
-# AUTH_PROFILE_MODULE = 'profiles.UserProfile'
+AUTH_PROFILE_MODULE = 'profiles.UserProfile'
+
+
+

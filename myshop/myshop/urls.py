@@ -16,12 +16,20 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
-from users.views import UserRegistrationAPIView
+from rest_framework import routers
+
+from users.views import UserRegistrationView, UserProfileAPIView, UserLoginView, UserLogoutView
+
+# router = routers.DefaultRouter()
+# router.register("", UserRegistrationViewSet)
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path("", include('frontend.urls')),
+    path('api/sign-up', UserRegistrationView.as_view()),
+
+    path('api/sign-in', UserLoginView.as_view()),
+    path('api/sign-out/', UserLogoutView.as_view()),
+    path('api/profile/', UserProfileAPIView.as_view()),
     path('api/shop/', include('shopapp.urls')),
-    path('users/', include('users.urls')),
-    path('api/auth/', include('rest_framework.urls')),
 ]
