@@ -3,7 +3,16 @@ from django.db import models
 from myshop import settings
 
 class User(AbstractUser):
-    pass
+    #username = models.CharField(max_length=50, unique=False)
+    name = models.CharField(max_length=50, blank=True, null=False)
+    login = models.CharField(max_length=50, blank=True, null=False, unique=True)
+    password = models.CharField(max_length=50)
+
+    #USERNAME_FIELD = 'login'
+    REQUIRED_FIELDS = 'name',
+
+    def __str__(self):
+        return self.login
 
 def user_avatar_directory_path(instans: 'User', filename: str) -> str:
     return 'users/avatar_{pk}/avatar/{filename}'.format(

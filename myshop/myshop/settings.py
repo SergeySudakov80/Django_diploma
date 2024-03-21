@@ -40,7 +40,6 @@ INSTALLED_APPS = [
     'mptt',
     'rest_framework',
     'rest_framework.authtoken',
-    'rest_auth',
     'django_filters',
     'shopapp.apps.ShopappConfig',
     'users.apps.UsersConfig',
@@ -51,7 +50,7 @@ MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
-    'django.middleware.csrf.CsrfViewMiddleware',
+    #'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
@@ -138,13 +137,14 @@ REST_FRAMEWORK = {
     'DEFAULT_FILTER_BACKENDS': [
         'django_filters.rest_framework.DjangoFilterBackend',
     ],
-    'DEFAULT_AUTHENTICATION_CLASSES': [
-            'rest_framework.authentication.TokenAuthentication',
-        ],
+    # 'DEFAULT_AUTHENTICATION_CLASSES': [
+    #         'rest_framework.authentication.TokenAuthentication',
+    #     ],
 }
 
 # ACCOUNT_PASSWORD_MIN_LENGTH = 1
 AUTH_USER_MODEL = 'users.User'
+LOGIN_REDIRECT_URL = 'sign-in'
 #AUTH_PROFILE_MODULE = 'profiles.UserProfile'
 # APPEND_SLASH=False
 

@@ -26,7 +26,7 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path("", include('frontend.urls')),
     path('api/sign-up', UserRegistrationView.as_view()),
-    path('api/sign-in/', UserLoginView.as_view()),
+    path('api/sign-in', UserLoginView.as_view(), name='login'),
     # path('api/sign-out/', user_logout),
     # path('api/profile/', UserProfileAPIView.as_view()),
     path('api/shop/', include('shopapp.urls')),
