@@ -142,9 +142,6 @@ REST_FRAMEWORK = {
     #     ],
 }
 
-# ACCOUNT_PASSWORD_MIN_LENGTH = 1
 AUTH_USER_MODEL = 'users.User'
-LOGIN_REDIRECT_URL = 'sign-in'
-#AUTH_PROFILE_MODULE = 'profiles.UserProfile'
-# APPEND_SLASH=False
+
 
