@@ -5,6 +5,9 @@ from rest_framework.serializers import ModelSerializer
 from .models import Profile, User, Avatar
 
 class UserSerializer(ModelSerializer):
+    """
+        Запись нового пользователя в БД.
+    """
     class Meta:
         model = User
         fields = ['name', 'login', 'password']
@@ -19,15 +22,21 @@ class UserSerializer(ModelSerializer):
         user.set_password(validated_data['password'])
         user.save()
         return User
-
 class LoginSerializer(ModelSerializer):
+    """
+        Получение данных пользователя из БД.
+    """
     username = serializers.CharField(max_length=50)
     password = serializers.CharField(max_length=50)
     class Meta:
         model = User
         fields = ['username', 'password']
-
-class ProfileSerializer(serializers.ModelSerializer):
+class ProfileUpdateSerializer(serializers.ModelSerializer):
+    """
+        Изменение данных профиля пользователя в БД.
+    """
+    fullName = serializers.CharField(max_length=50)
+    phone = serializers.IntegerField()
     class Meta:
         model = Profile
         fields = 'fullName', 'email', 'phone',
@@ -36,10 +45,12 @@ class ProfileSerializer(serializers.ModelSerializer):
         instance.fullName = validated_data.get('fullName', instance.fullName)
         instance.email = validated_data.get('email', instance.email)
         instance.phone = validated_data.get('phone', instance.phone)
-        #instance.avatar = validated_data.get('avatar', instance.avatar)
         instance.save()
         return instance
 class ChangePasswordSerializer(serializers.ModelSerializer):
+    """
+        Изменение пароля пользователя.
+    """
     currentPassword = serializers.CharField(required=True)
     newPassword = serializers.CharField(required=True)
     password = serializers.CharField(required=True)
@@ -53,17 +64,21 @@ class ChangePasswordSerializer(serializers.ModelSerializer):
             user.save()
             return user
         return instance
-class ChangeAvatarSerializer(serializers.ModelSerializer):
-    # src = serializers.CharField(max_length=50)
-    # alt = serializers.CharField(max_length=50)
-    #image = serializers.ImageField(allow_null=True, max_length=100, required=False)
+class ProfileSerializer(ModelSerializer):
+    """
+        Получение всех данных профиля пользователя.
+    """
+    def to_representation(self, instance):
+        avatar = Avatar.objects.filter(pk=instance.id).values()[0]
+        return {
+            'fullName': instance.fullName,
+            'email': instance.email,
+            'phone': instance.phone,
+            'avatar': {
+                'src': 'http://127.0.0.1:8000/users/' + avatar['src'],
+                'alt': avatar['alt'],
+            },
+        }
     class Meta:
-        model = Avatar
-        fields = 'image',
-    def update(self, instance, validated_data):
-        print(instance, validated_data)
-        instance.image = validated_data.get('avatar', instance.image)
-        # instance.src = validated_data.get('src', instance.src)
-        # instance.alt = validated_data.get('alt', instance.alt)
-        instance.save()
-        return instance
+        model = Profile
+        fields = 'fullName', 'email', 'phone', 'avatar',
