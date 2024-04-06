@@ -58,11 +58,7 @@ class ChangePasswordSerializer(serializers.ModelSerializer):
         model = User
         fields = 'password', 'currentPassword', 'newPassword',
     def update(self, instance, validated_data):
-        user = instance[0]
-        if user.check_password(validated_data['currentPassword']):
-            user.set_password(validated_data['newPassword'])
-            user.save()
-            return user
+        instance[0].set_password(validated_data['newPassword'])
         return instance
 class ProfileSerializer(ModelSerializer):
     """

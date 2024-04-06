@@ -1,5 +1,6 @@
 import json
 from django.contrib.auth import authenticate, login, logout
+from django.contrib.auth.hashers import check_password
 from django.shortcuts import redirect
 from rest_framework import status
 from rest_framework.permissions import AllowAny, IsAuthenticated
@@ -131,8 +132,9 @@ class UserChangePasswordAPIView(RetrieveUpdateAPIView):
         data = request.data
         data['password'] = data['currentPassword']
         user = User.objects.filter(id=request.user.id)
-        serializer = ChangePasswordSerializer(user, data=data)
-        if serializer.is_valid():
-            serializer.save()
-            return Response({"msg": "Password Updated"}, status=200)
+        if check_password(data['currentPassword'], user.values()[0]['password']):
+            serializer = ChangePasswordSerializer(user, data=data)
+            if serializer.is_valid():
+                serializer.save()
+                return Response({"msg": "Password Updated"}, status=200)
         return Response(status=status.HTTP_400_BAD_REQUEST)
