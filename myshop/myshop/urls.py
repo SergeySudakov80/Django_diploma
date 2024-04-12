@@ -14,9 +14,12 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
+from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import path, include
 from rest_framework import routers
+
+from myshop import settings
 from users.views import (
     UserRegistrationView,
     UserProfileAPIView,
@@ -24,6 +27,11 @@ from users.views import (
     UserLogoutView,
     UserChangePasswordAPIView,
     UserAvatarAPIView,
+)
+from shopapp.views import (
+    #ProductCategory,
+    ProductViewSet,
+    #ProductsCatalogAPIView,
 )
 
 # router = routers.DefaultRouter()
@@ -38,5 +46,8 @@ urlpatterns = [
     path('api/profile', UserProfileAPIView.as_view(), name='profile'),
     path('api/profile/password', UserChangePasswordAPIView.as_view()),
     path('api/profile/avatar', UserAvatarAPIView.as_view()),
-    path('api/shop/', include('shopapp.urls')),
+    # path('api/categories', ProductCategory.as_view()),
+    # path('api/catalog/', ProductsCatalogAPIView.as_view()),
+    path('api/', include('shopapp.urls')),
 ]
+urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

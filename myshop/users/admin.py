@@ -6,7 +6,7 @@ from .forms import CustomUserChangeForm, CustomUserCreationForm
 from .models import User
 from django.contrib import admin
 from shopapp.models import Product, Category, ProductImages, PruductRevies, Tag
-from .models import Profile
+from .models import Profile, Avatar
 
 # class ProfileInline(admin.StackedInline):
 #     model = Profile
@@ -64,6 +64,7 @@ from .models import Profile
 #     inlines = (ProfileInline,)
 admin.site.register(Profile)
 admin.site.register(User)
+admin.site.register(Avatar)
 
 @admin.register(Tag)
 class Tags(admin.ModelAdmin):
