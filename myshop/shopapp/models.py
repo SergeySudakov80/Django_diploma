@@ -40,6 +40,7 @@ class Product(models.Model):
     description = models.TextField(null=False, blank=True)
     fullDescription = models.TextField(null=False, blank=True)
     freeDelivery = models.BooleanField()
+    available = models.BooleanField()
     rating = models.DecimalField(default=0, max_digits=2, decimal_places=1)
     preview = models.ImageField(null=True, blank=True, upload_to=product_preview_directory_path)
     tags = models.ManyToManyField(Tag)

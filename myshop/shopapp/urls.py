@@ -8,8 +8,8 @@ app_name = 'shopapp'
 routers = DefaultRouter()
 routers.register('products', ProductViewSet)
 routers.register('images', ProductImageViewSet)
-
-
+#
+#
 urlpatterns = [
-    path('', include(routers.urls)),
+    # path('', include(routers.urls)),
     ]

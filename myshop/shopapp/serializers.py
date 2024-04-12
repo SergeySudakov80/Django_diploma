@@ -11,11 +11,9 @@ class ProductReviesSerializer(serializers.ModelSerializer):
         model = PruductRevies
         fields = '__all__'
 class ProductSerializer(serializers.ModelSerializer):
-    images = ProductImageSerializer(many=True, required=False)
-    reviews = ProductReviesSerializer(many=True, required=False)
     class Meta:
         model = Product
-        fields = '__all__'
+        fields = 'images', 'title', 'price', 'description',
 
 class CategorySerializer(serializers.ModelSerializer):
     class Meta:

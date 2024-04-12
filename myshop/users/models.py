@@ -20,7 +20,7 @@ def user_avatar_directory_path(instans: 'User', filename: str) -> str:
 class Profile(models.Model):
     user = models.OneToOneField(User, related_name='profile', on_delete=models.CASCADE)
     email = models.EmailField(blank=True)
-    phone = models.IntegerField(max_length=11)
+    phone = models.IntegerField()
     fullName = models.CharField(max_length=50)
     def __str__(self):
         return self.user.username
