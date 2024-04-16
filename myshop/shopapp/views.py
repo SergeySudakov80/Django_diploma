@@ -27,8 +27,15 @@ class CatalogAPIView(ListAPIView):
     queryset = Card.objects.all()
     serializer_class = ProductSerializer
     permission_classes = [IsAuthenticatedOrReadOnly]
-    filter_backends = (DjangoFilterBackend,)
+    #filter_backends = (DjangoFilterBackend,)
     filterset_class = ProductFilter
+    def get(self, request, *args, **kwargs):
+        queryset = self.filter_queryset(self.get_queryset())
+        print(queryset)
+        current_page = request.query_params['currentPage']
+        print()
+        serializer = ProductSerializer(queryset, many=True)
+        return Response({'items': serializer.data, "currentPage": current_page, "lastPage": 10})
 
 class ProductImageViewSet(ModelViewSet):
     queryset = ProductImages.objects.all()
@@ -41,9 +48,14 @@ class CategoryProduct(ListAPIView):
     def get(self, request, *args, **kwargs):
         categorys = Category.objects.all()
         serializer = CategorySerializer(instance=categorys, many=True)
-
         return Response(serializer.data)
-
+class PopularAPIView(ListAPIView):
+    queryset = Card.objects.all()
+    serializer_class = ProductSerializer
+    def get(self, request, *args, **kwargs):
+        popular = Card.objects.all()
+        serializer = ProductSerializer(instance=popular, many=True)
+        return Response(serializer.data)
 class TagsAPIView(ListAPIView):
     queryset = Tag.objects.all()
     serializer_class = TagSerializer

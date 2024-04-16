@@ -9,7 +9,7 @@ def product_preview_directory_path(instans: 'Product', filename: str) -> str:
     )
 def product_images_directory_path(instans: 'ProductImages', filename: str) -> str:
     return 'products/product_{pk}/images/{filename}'.format(
-        pk=instans.product.pk,
+        pk=instans.card.pk,
         filename=filename,
     )
 def category_images_directory_path(instans: 'Category', filename: str) -> str:

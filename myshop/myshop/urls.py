@@ -31,6 +31,7 @@ from users.views import (
 from shopapp.views import (
     CategoryProduct,
     CatalogAPIView,
+    PopularAPIView,
     TagsAPIView,
     #ProductsCatalogAPIView,
 )
@@ -49,6 +50,7 @@ urlpatterns = [
     path('api/profile/avatar', UserAvatarAPIView.as_view()),
     path('api/categories', CategoryProduct.as_view()),
     path('api/catalog/', CatalogAPIView.as_view()),
+    path('api/products/popular', PopularAPIView.as_view()),
     path('api/tags', TagsAPIView.as_view()),
     #path('api/', include('shopapp.urls')),
 ]

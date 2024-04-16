@@ -20,12 +20,19 @@ class ProductReviesSerializer(serializers.ModelSerializer):
         model = PruductRevies
         fields = '__all__'
 class ProductSerializer(serializers.ModelSerializer):
-    images = ProductImageSerializer()
-    a = Card.objects.values()
-
+    images = serializers.SerializerMethodField()
+    tags = serializers.SerializerMethodField()
     class Meta:
         model = Card
-        fields = 'images', 'title', 'price', 'description',
+        fields = ('__all__')
+        #fields = 'id', 'images', 'title', 'price', 'description', 'tags',
+    def get_images(self, obj):
+        queryset = ProductImages.objects.filter(card=obj)
+
+        return queryset.values()
+    def get_tags(self, obj):
+        queryset = Tag.objects.filter(card=obj)
+        return queryset.values()
 
 class SubCategorySerializer(serializers.ModelSerializer):
     image = serializers.SerializerMethodField()
@@ -34,7 +41,6 @@ class SubCategorySerializer(serializers.ModelSerializer):
         fields = 'id', 'title', 'image',
     def get_image(self, obj):
         queryset = ImageSubCategory.objects.filter(subcategory=obj)
-
         return queryset.values()
 class CategorySerializer(serializers.ModelSerializer):
     subcategory = serializers.SerializerMethodField()
@@ -45,9 +51,6 @@ class CategorySerializer(serializers.ModelSerializer):
     def get_subcategory(self, obj):
         image = serializers.SerializerMethodField()
         queryset = SubCategory.objects.all()
-
-        print(image)
-        print(queryset.values())
         return queryset.values()
     def get_image(self, obj):
         queryset = ImageCategory.objects.filter(category_id=obj)

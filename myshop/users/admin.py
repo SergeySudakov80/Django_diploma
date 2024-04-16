@@ -26,8 +26,8 @@ class ProductImagesInLine(admin.StackedInline):
 class ProductReviewsInLine(admin.StackedInline):
     model = PruductRevies
 
-# class CategoryInLine(admin.StackedInline):
-#     model = Category
+class CategoryInLine(admin.StackedInline):
+    model = Category
 
 @admin.register(Card)
 class ProductAdmin(admin.ModelAdmin):

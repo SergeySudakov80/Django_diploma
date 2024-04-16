@@ -19,8 +19,6 @@ class ProductFilter(filters.FilterSet):
             available = True
         else:
             available = False
-
-
         if data_request['filter[name]']:
             data = Card.objects.filter(
                 title=data_request['filter[name]'],
@@ -40,6 +38,7 @@ class ProductFilter(filters.FilterSet):
         else:
             sort = '-'+sort
         data = data.order_by(sort)
+
         return data
 
     class Meta:
