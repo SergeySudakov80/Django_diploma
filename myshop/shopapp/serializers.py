@@ -1,24 +1,59 @@
 from rest_framework import serializers
 
-from .models import Product, ProductImages, PruductRevies, Category
+from .models import (
+    Card,
+    ProductImages,
+    PruductRevies,
+    Category,
+    SubCategory,
+    ImageCategory,
+    ImageSubCategory,
+    Tag,
+)
 
 class ProductImageSerializer(serializers.ModelSerializer):
     class Meta:
         model = ProductImages
-        fields = '__all__'
+        fields = ('__all__')
 class ProductReviesSerializer(serializers.ModelSerializer):
     class Meta:
         model = PruductRevies
         fields = '__all__'
 class ProductSerializer(serializers.ModelSerializer):
-    images = ProductImageSerializer(many=True, required=False)
-    reviews = ProductReviesSerializer(many=True, required=False)
-    class Meta:
-        model = Product
-        fields = '__all__'
+    images = ProductImageSerializer()
+    a = Card.objects.values()
 
+    class Meta:
+        model = Card
+        fields = 'images', 'title', 'price', 'description',
+
+class SubCategorySerializer(serializers.ModelSerializer):
+    image = serializers.SerializerMethodField()
+    class Meta:
+        model = SubCategory
+        fields = 'id', 'title', 'image',
+    def get_image(self, obj):
+        queryset = ImageSubCategory.objects.filter(subcategory=obj)
+
+        return queryset.values()
 class CategorySerializer(serializers.ModelSerializer):
+    subcategory = serializers.SerializerMethodField()
+    image = serializers.SerializerMethodField()
     class Meta:
         model = Category
-        fields = '__all__'
+        fields = 'id', 'title', 'image', 'subcategory',
+    def get_subcategory(self, obj):
+        image = serializers.SerializerMethodField()
+        queryset = SubCategory.objects.all()
+
+        print(image)
+        print(queryset.values())
+        return queryset.values()
+    def get_image(self, obj):
+        queryset = ImageCategory.objects.filter(category_id=obj)
+        return queryset.values()
+class TagSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Tag
+        fields = ('__all__')
 

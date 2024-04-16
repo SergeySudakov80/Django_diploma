@@ -66,6 +66,7 @@ class ProfileSerializer(ModelSerializer):
     """
     def to_representation(self, instance):
         avatar = Avatar.objects.filter(pk=instance.id).values()[0]
+        print(avatar)
         return {
             'fullName': instance.fullName,
             'email': instance.email,
