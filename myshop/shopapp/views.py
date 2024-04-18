@@ -1,5 +1,5 @@
-from django.views.generic import ListView
-from rest_framework.generics import GenericAPIView, ListCreateAPIView, ListAPIView
+from django.views.generic import ListView, DetailView
+from rest_framework.generics import ListCreateAPIView, ListAPIView
 from rest_framework.pagination import PageNumberPagination
 from rest_framework.permissions import IsAuthenticatedOrReadOnly, IsAuthenticated
 from rest_framework.response import Response
@@ -27,15 +27,15 @@ class CatalogAPIView(ListAPIView):
     queryset = Card.objects.all()
     serializer_class = ProductSerializer
     permission_classes = [IsAuthenticatedOrReadOnly]
-    #filter_backends = (DjangoFilterBackend,)
+    filter_backends = (DjangoFilterBackend,)
     filterset_class = ProductFilter
     def get(self, request, *args, **kwargs):
         queryset = self.filter_queryset(self.get_queryset())
         print(queryset)
         current_page = request.query_params['currentPage']
         print()
-        serializer = ProductSerializer(queryset, many=True)
-        return Response({'items': serializer.data, "currentPage": current_page, "lastPage": 10})
+        serializer = ProductSerializer(instance=queryset, many=True)
+        return Response({'items': serializer.data, "currentPage": int(current_page), "lastPage": 10})
 
 class ProductImageViewSet(ModelViewSet):
     queryset = ProductImages.objects.all()
@@ -56,6 +56,16 @@ class PopularAPIView(ListAPIView):
         popular = Card.objects.all()
         serializer = ProductSerializer(instance=popular, many=True)
         return Response(serializer.data)
+class ProductDetailAPIView(ListAPIView):
+    queryset = Card.objects.all()
+    serializer_class = ProductSerializer
+    def get(self, request, *args, **kwargs):
+        card = Card.objects.filter(id=kwargs['id'])
+        serializer = ProductSerializer(instance=card, many=True)
+        print(card)
+        return Response(serializer.data[0])
+
+
 class TagsAPIView(ListAPIView):
     queryset = Tag.objects.all()
     serializer_class = TagSerializer

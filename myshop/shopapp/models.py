@@ -36,6 +36,8 @@ class ImageSubCategory(models.Model):
     scr = models.ImageField(null=True, blank=True, upload_to=category_images_directory_path)
     alt = models.CharField(max_length=50)
     subcategory = models.OneToOneField(SubCategory, null=True, on_delete=models.CASCADE)
+    def __str__(self):
+        return self.alt
 class Tag(models.Model):
     name = models.CharField(max_length=50, null=True)
     def __str__(self):

@@ -5,7 +5,6 @@ from rest_framework.filters import SearchFilter
 
 class ProductFilter(filters.FilterSet):
     def filter_queryset(self, queryset, *args, **kwargs):
-        #print(self.request.query_params)
         data_request = self.request.query_params
         minprice = int(data_request['filter[minPrice]'])
         maxprice = int(data_request['filter[maxPrice]'])
@@ -38,7 +37,6 @@ class ProductFilter(filters.FilterSet):
         else:
             sort = '-'+sort
         data = data.order_by(sort)
-
         return data
 
     class Meta:

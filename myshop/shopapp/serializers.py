@@ -22,16 +22,20 @@ class ProductReviesSerializer(serializers.ModelSerializer):
 class ProductSerializer(serializers.ModelSerializer):
     images = serializers.SerializerMethodField()
     tags = serializers.SerializerMethodField()
+    reviews = serializers.SerializerMethodField()
+    rating = serializers.DecimalField(max_digits=1, decimal_places=1)
     class Meta:
         model = Card
         fields = ('__all__')
         #fields = 'id', 'images', 'title', 'price', 'description', 'tags',
     def get_images(self, obj):
         queryset = ProductImages.objects.filter(card=obj)
-
         return queryset.values()
     def get_tags(self, obj):
         queryset = Tag.objects.filter(card=obj)
+        return queryset.values()
+    def get_reviews(self, obj):
+        queryset = PruductRevies.objects.filter(card=obj)
         return queryset.values()
 
 class SubCategorySerializer(serializers.ModelSerializer):
