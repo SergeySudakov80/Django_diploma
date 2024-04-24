@@ -6,7 +6,7 @@ from .views import ProductViewSet, ProductImageViewSet
 app_name = 'shopapp'
 
 # routers = DefaultRouter()
-# routers.register('products', ProductViewSet)
+# routers.register('product', ProductViewSet)
 # routers.register('images', ProductImageViewSet)
 
 

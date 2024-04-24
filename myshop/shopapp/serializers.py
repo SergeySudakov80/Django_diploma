@@ -1,7 +1,7 @@
 from rest_framework import serializers
-
+import os
 from .models import (
-    Card,
+    Product,
     ProductImages,
     PruductRevies,
     Category,
@@ -9,6 +9,7 @@ from .models import (
     ImageCategory,
     ImageSubCategory,
     Tag,
+    ProductSpecifications,
 )
 
 class ProductImageSerializer(serializers.ModelSerializer):
@@ -19,30 +20,54 @@ class ProductReviesSerializer(serializers.ModelSerializer):
     class Meta:
         model = PruductRevies
         fields = '__all__'
+class PopularProductSerializer(serializers.ModelSerializer):
+    images = serializers.SerializerMethodField()
+    tags = serializers.SerializerMethodField()
+    reviews = serializers.SerializerMethodField()
+    class Meta:
+        model = Product
+        fields = ('__all__')
+    def get_images(self, obj):
+        queryset = ProductImages.objects.filter(product=obj)
+        return queryset.values()
+    def get_tags(self, obj):
+        queryset = Tag.objects.filter(product=obj)
+        return queryset.values()
+    def get_reviews(self, obj):
+        queryset = PruductRevies.objects.filter(product=obj)
+        return queryset.values()
+
 class ProductSerializer(serializers.ModelSerializer):
     images = serializers.SerializerMethodField()
     tags = serializers.SerializerMethodField()
     reviews = serializers.SerializerMethodField()
     rating = serializers.DecimalField(max_digits=1, decimal_places=1)
+    specifications = serializers.SerializerMethodField()
     class Meta:
-        model = Card
+        model = Product
         fields = ('__all__')
-        #fields = 'id', 'images', 'title', 'price', 'description', 'tags',
     def get_images(self, obj):
-        queryset = ProductImages.objects.filter(card=obj)
-        return queryset.values()
+        queryset = ProductImages.objects.filter(product=obj)
+        return [
+            {'src': os.path.basename(image['src']),
+             'alt': image['alt'],
+             }
+            for image in queryset.values()
+        ]
     def get_tags(self, obj):
-        queryset = Tag.objects.filter(card=obj)
+        queryset = Tag.objects.filter(product=obj)
         return queryset.values()
     def get_reviews(self, obj):
-        queryset = PruductRevies.objects.filter(card=obj)
+        queryset = PruductRevies.objects.filter(product=obj)
         return queryset.values()
-
+    def get_specifications(self, obj):
+        queryset = ProductSpecifications.objects.filter(product=obj)
+        return queryset.values()
 class SubCategorySerializer(serializers.ModelSerializer):
     image = serializers.SerializerMethodField()
     class Meta:
         model = SubCategory
-        fields = 'id', 'title', 'image',
+        fields = ('__all__')
     def get_image(self, obj):
         queryset = ImageSubCategory.objects.filter(subcategory=obj)
         return queryset.values()

@@ -41,7 +41,6 @@ class ProfileUpdateSerializer(serializers.ModelSerializer):
         model = Profile
         fields = 'fullName', 'email', 'phone',
     def update(self, instance, validated_data):
-        print(instance, validated_data)
         instance.fullName = validated_data.get('fullName', instance.fullName)
         instance.email = validated_data.get('email', instance.email)
         instance.phone = validated_data.get('phone', instance.phone)
@@ -66,7 +65,6 @@ class ProfileSerializer(ModelSerializer):
     """
     def to_representation(self, instance):
         avatar = Avatar.objects.filter(pk=instance.id).values()[0]
-        print(avatar)
         return {
             'fullName': instance.fullName,
             'email': instance.email,

@@ -49,7 +49,7 @@ urlpatterns = [
     path('api/profile/password', UserChangePasswordAPIView.as_view()),
     path('api/profile/avatar', UserAvatarAPIView.as_view()),
     path('api/categories', CategoryProduct.as_view()),
-    path('api/catalog/', CatalogAPIView.as_view()),
+    path('api/catalog', CatalogAPIView.as_view()),
     path('api/products/popular', PopularAPIView.as_view()),
     path('api/product/<int:id>', ProductDetailAPIView.as_view()),
     path('api/tags', TagsAPIView.as_view()),

@@ -1,5 +1,5 @@
 from django_filters import FilterSet,  AllValuesFilter, NumberFilter, BooleanFilter
-from .models import Card
+from .models import Product
 from django_filters import rest_framework as filters
 from rest_framework.filters import SearchFilter
 
@@ -19,12 +19,12 @@ class ProductFilter(filters.FilterSet):
         else:
             available = False
         if data_request['filter[name]']:
-            data = Card.objects.filter(
+            data = Product.objects.filter(
                 title=data_request['filter[name]'],
                 price__range=(minprice, maxprice)
             )
         else:
-            data = Card.objects.filter(
+            data = Product.objects.filter(
                 title__isnull=False,
                 price__range=(minprice, maxprice),
                 freeDelivery=delivery,
@@ -40,6 +40,6 @@ class ProductFilter(filters.FilterSet):
         return data
 
     class Meta:
-        model = Card
+        model = Product
         fields = ['title', 'price']
 
