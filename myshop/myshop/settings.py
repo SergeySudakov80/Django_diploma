@@ -37,13 +37,12 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'mptt',
+    'frontend',
     'rest_framework',
     'rest_framework.authtoken',
     'django_filters',
     'shopapp.apps.ShopappConfig',
     'users.apps.UsersConfig',
-    'frontend',
 ]
 
 MIDDLEWARE = [
@@ -124,8 +123,8 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 
-MEDIA_URL = '/users/'
-MEDIA_ROOT = BASE_DIR / 'users'
+MEDIA_URL = '/'
+MEDIA_ROOT = BASE_DIR / ''
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.0/ref/settings/#default-auto-field
@@ -138,9 +137,6 @@ REST_FRAMEWORK = {
     'DEFAULT_FILTER_BACKENDS': [
         'django_filters.rest_framework.DjangoFilterBackend',
     ],
-    # 'DEFAULT_AUTHENTICATION_CLASSES': [
-    #         'rest_framework.authentication.TokenAuthentication',
-    #     ],
 }
 
 AUTH_USER_MODEL = 'users.User'

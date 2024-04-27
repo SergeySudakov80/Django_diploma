@@ -5,11 +5,11 @@ from rest_framework.routers import DefaultRouter
 from .views import ProductViewSet, ProductImageViewSet
 app_name = 'shopapp'
 
-routers = DefaultRouter()
-routers.register('products', ProductViewSet)
-routers.register('images', ProductImageViewSet)
+# routers = DefaultRouter()
+# routers.register('product', ProductViewSet)
+# routers.register('images', ProductImageViewSet)
 
 
 urlpatterns = [
-    path('', include(routers.urls)),
+    #path('', include(routers.urls)),
     ]

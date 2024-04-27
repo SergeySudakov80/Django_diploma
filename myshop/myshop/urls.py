@@ -29,9 +29,14 @@ from users.views import (
     UserAvatarAPIView,
 )
 from shopapp.views import (
-    #ProductCategory,
-    ProductViewSet,
-    #ProductsCatalogAPIView,
+    CategoryProduct,
+    CatalogAPIView,
+    PopularAPIView,
+    LimitedAPIView,
+    BannersAPIView,
+    TagsAPIView,
+    ProductDetailAPIView,
+    ProductReviewsAPIView,
 )
 
 # router = routers.DefaultRouter()
@@ -46,8 +51,14 @@ urlpatterns = [
     path('api/profile', UserProfileAPIView.as_view(), name='profile'),
     path('api/profile/password', UserChangePasswordAPIView.as_view()),
     path('api/profile/avatar', UserAvatarAPIView.as_view()),
-    # path('api/categories', ProductCategory.as_view()),
-    # path('api/catalog/', ProductsCatalogAPIView.as_view()),
-    path('api/', include('shopapp.urls')),
+    path('api/categories', CategoryProduct.as_view()),
+    path('api/catalog', CatalogAPIView.as_view()),
+    path('api/banners', BannersAPIView.as_view()),
+    path('api/products/popular', PopularAPIView.as_view()),
+    path('api/products/limited', LimitedAPIView.as_view()),
+    path('api/product/<int:id>', ProductDetailAPIView.as_view()),
+    path('api/product/<int:id>/reviews', ProductReviewsAPIView.as_view()),
+    path('api/tags', TagsAPIView.as_view()),
+    #path('api/', include('shopapp.urls')),
 ]
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
