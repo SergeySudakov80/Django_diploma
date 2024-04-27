@@ -13,10 +13,6 @@ from shopapp.models import Category, SubCategory, ImageCategory, ImageSubCategor
 admin.site.register(Profile)
 admin.site.register(User)
 admin.site.register(Avatar)
-admin.site.register(Category)
-admin.site.register(SubCategory)
-admin.site.register(ImageCategory)
-admin.site.register(ImageSubCategory)
 
 @admin.register(Tag)
 class Tags(admin.ModelAdmin):
@@ -26,8 +22,13 @@ class ProductImagesInLine(admin.StackedInline):
 class ProductReviewsInLine(admin.StackedInline):
     model = PruductRevies
 
-class CategoryInLine(admin.StackedInline):
-    model = Category
+class SubCategoryInLine(admin.StackedInline):
+    model = SubCategory
+class ImageCategoryInLine(admin.StackedInline):
+    model = ImageCategory
+class ImageSubCategoryInLine(admin.StackedInline):
+    model = ImageSubCategory
+
 class SpecificationsInLine(admin.StackedInline):
     model = ProductSpecifications
 
@@ -38,11 +39,16 @@ class ProductAdmin(admin.ModelAdmin):
         ProductImagesInLine,
         SpecificationsInLine,
     ]
-# @admin.register(Category)
-# class CategoryAdmin(admin.ModelAdmin):
-#     inlines = [
-#         CategoryInLine,
-#     ]
-#     list_display = 'parent', 'title'
+@admin.register(Category)
+class CategoryAdmin(admin.ModelAdmin):
+    inlines = [
+        SubCategoryInLine,
+        ImageCategoryInLine,
+    ]
+@admin.register(SubCategory)
+class SubCategoryAdmin(admin.ModelAdmin):
+    inlines = [
+        ImageSubCategoryInLine,
+    ]
 
 

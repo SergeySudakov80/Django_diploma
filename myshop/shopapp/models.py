@@ -27,16 +27,17 @@ class SubCategory(models.Model):
     category = models.ForeignKey(Category, on_delete=models.CASCADE)
     def __str__(self):
         return self.title
+
 class ImageCategory(models.Model):
-    scr = models.ImageField(null=True, blank=True, upload_to=category_images_directory_path)
+    src = models.ImageField(null=True, blank=True, upload_to=category_images_directory_path)
     alt = models.CharField(max_length=50)
     category = models.OneToOneField(Category, null=True, on_delete=models.CASCADE)
     def __str__(self):
         return self.alt
 class ImageSubCategory(models.Model):
-    scr = models.ImageField(null=True, blank=True, upload_to=category_images_directory_path)
+    src = models.ImageField(null=True, blank=True, upload_to=category_images_directory_path)
     alt = models.CharField(max_length=50)
-    subcategory = models.OneToOneField(SubCategory, null=True, on_delete=models.CASCADE)
+    subcategories = models.OneToOneField(SubCategory, null=True, on_delete=models.CASCADE)
     def __str__(self):
         return self.alt
 class Tag(models.Model):
@@ -52,19 +53,17 @@ class Product(models.Model):
     category = models.ForeignKey(SubCategory, on_delete=models.PROTECT, related_name='card')
     price = models.DecimalField(default=0, max_digits=8, decimal_places=2)
     count = models.IntegerField(default=0)
+    count_sold = models.IntegerField(default=0)
     date = models.DateTimeField(auto_now=True)
     description = models.TextField(null=False, blank=True)
     fullDescription = models.TextField(null=False, blank=True)
     freeDelivery = models.BooleanField()
     available = models.BooleanField()
+    is_limited = models.BooleanField(default=False)
     rating = models.DecimalField(default=0.00, max_digits=3, decimal_places=2, validators=[MinValueValidator(0), MaxValueValidator(5)])
     preview = models.ImageField(null=True, blank=True, upload_to=product_preview_directory_path)
     tags = models.ManyToManyField(Tag)
-    # def get_image(self):
-    #     images = ProductImages.objects.filter(card_id=self.pk)
-    #     return [
-    #         {'src': image.image.url, 'alt': image.image.name} for image in images
-    #     ]
+
     def get_rating(self):
         reviews = PruductRevies.objects.filter(product_id=self.pk).values_list(
             'rate', flat=True

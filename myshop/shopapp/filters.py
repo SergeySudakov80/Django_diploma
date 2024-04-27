@@ -10,6 +10,14 @@ class ProductFilter(filters.FilterSet):
         maxprice = int(data_request['filter[maxPrice]'])
         delivery = data_request['filter[freeDelivery]']
         available = data_request['filter[available]']
+        if 'tags[]' in data_request:
+            tags = data_request['tags[]']
+            data = Product.objects.filter(tags=tags)
+            return data
+        if 'category' in data_request:
+            category = data_request['category']
+            data = Product.objects.filter(category=category)
+            return data
         if delivery == 'true':
             delivery = True
         else:
@@ -20,8 +28,8 @@ class ProductFilter(filters.FilterSet):
             available = False
         if data_request['filter[name]']:
             data = Product.objects.filter(
-                title=data_request['filter[name]'],
-                price__range=(minprice, maxprice)
+                title__icontains=data_request['filter[name]'],
+                price__range=(minprice, maxprice),
             )
         else:
             data = Product.objects.filter(
@@ -37,6 +45,7 @@ class ProductFilter(filters.FilterSet):
         else:
             sort = '-'+sort
         data = data.order_by(sort)
+
         return data
 
     class Meta:

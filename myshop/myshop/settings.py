@@ -37,7 +37,6 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    #'mptt',
     'frontend',
     'rest_framework',
     'rest_framework.authtoken',
@@ -124,7 +123,7 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 
-MEDIA_URL = '//'
+MEDIA_URL = '/'
 MEDIA_ROOT = BASE_DIR / ''
 
 # Default primary key field type
