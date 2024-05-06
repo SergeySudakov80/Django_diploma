@@ -43,6 +43,7 @@ INSTALLED_APPS = [
     'django_filters',
     'shopapp.apps.ShopappConfig',
     'users.apps.UsersConfig',
+    'orders'
 ]
 
 MIDDLEWARE = [
@@ -133,12 +134,12 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 REST_FRAMEWORK = {
     'DEFAULT_PAGINATION_CLASS': 'rest_framework.pagination.PageNumberPagination',
-    'PAGE_SIZE': 10,
+    'PAGE_SIZE': 20,
     'DEFAULT_FILTER_BACKENDS': [
         'django_filters.rest_framework.DjangoFilterBackend',
     ],
 }
-
+APPEND_SLASH = False
 AUTH_USER_MODEL = 'users.User'
 
 

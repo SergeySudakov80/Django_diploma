@@ -37,6 +37,10 @@ from shopapp.views import (
     TagsAPIView,
     ProductDetailAPIView,
     ProductReviewsAPIView,
+    SaleProductAPIView,
+)
+from orders.views import (
+    BasketAPIView,
 )
 
 # router = routers.DefaultRouter()
@@ -54,11 +58,14 @@ urlpatterns = [
     path('api/categories', CategoryProduct.as_view()),
     path('api/catalog', CatalogAPIView.as_view()),
     path('api/banners', BannersAPIView.as_view()),
+    path('api/sale', SaleProductAPIView.as_view()),
+    path('api/sales', SaleProductAPIView.as_view()),
     path('api/products/popular', PopularAPIView.as_view()),
     path('api/products/limited', LimitedAPIView.as_view()),
     path('api/product/<int:id>', ProductDetailAPIView.as_view()),
     path('api/product/<int:id>/reviews', ProductReviewsAPIView.as_view()),
     path('api/tags', TagsAPIView.as_view()),
+    path('api/basket', BasketAPIView.as_view())
     #path('api/', include('shopapp.urls')),
 ]
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

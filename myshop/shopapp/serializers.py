@@ -69,8 +69,6 @@ class CategorySerializer(serializers.ModelSerializer):
     def get_subcategories(self, obj):
         queryset = SubCategory.objects.filter(category_id=obj)
         image_sub = ImageSubCategory.objects.filter(subcategories__category=obj)
-        print(queryset.values())
-        print(image_sub.filter(subcategories=3).values('src').first())
         return [
             {
                 'id': query['id'],

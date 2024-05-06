@@ -1,6 +1,5 @@
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
-#from mptt.models import MPTTModel, TreeForeignKey
 from users.models import User, Profile
 
 def product_preview_directory_path(instans: 'Product', filename: str) -> str:
@@ -60,6 +59,8 @@ class Product(models.Model):
     freeDelivery = models.BooleanField()
     available = models.BooleanField()
     is_limited = models.BooleanField(default=False)
+    sale = models.BooleanField(default=False)
+    salePrice = models.DecimalField(default=0, max_digits=8, decimal_places=2)
     rating = models.DecimalField(default=0.00, max_digits=3, decimal_places=2, validators=[MinValueValidator(0), MaxValueValidator(5)])
     preview = models.ImageField(null=True, blank=True, upload_to=product_preview_directory_path)
     tags = models.ManyToManyField(Tag)

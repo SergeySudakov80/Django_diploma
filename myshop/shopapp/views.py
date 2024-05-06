@@ -1,12 +1,9 @@
 import random
-from django.views.generic import ListView, DetailView
 from rest_framework.generics import ListCreateAPIView, ListAPIView, RetrieveAPIView
-from rest_framework.pagination import PageNumberPagination
+from rest_framework.pagination import PageNumberPagination, LimitOffsetPagination
 from rest_framework.permissions import IsAuthenticatedOrReadOnly, IsAuthenticated
 from rest_framework.response import Response
-from rest_framework.views import APIView
-from rest_framework.viewsets import ModelViewSet
-from .models import Product, ProductImages, Category, Tag, PruductRevies
+from .models import Product, Category, Tag, PruductRevies
 from .filters import ProductFilter
 from users.models import Profile
 from .serializers import (
@@ -20,23 +17,46 @@ from .serializers import (
 )
 from django_filters.rest_framework import DjangoFilterBackend
 
-class MyPagination(PageNumberPagination):
-    page_size = 1
-    page_size_query_param = 'page_size'
-    max_page_size = 1
-class CatalogAPIView(ListAPIView):
+class CustomPagination(PageNumberPagination):
+    page_size_query_param = 'limit'
+    max_page_size = 20
+    page_query_param = 'currentPage'
+
+class CatalogAPIView(ListAPIView, PageNumberPagination):
     queryset = Product.objects.all()
     serializer_class = CatalogSerializer
     permission_classes = [IsAuthenticatedOrReadOnly]
     filter_backends = (DjangoFilterBackend,)
     filterset_class = ProductFilter
+    pagination_class = CustomPagination
     def get(self, request, *args, **kwargs):
         queryset = self.filter_queryset(self.get_queryset())
-        #print(queryset)
+        page = self.paginate_queryset(queryset)
         current_page = request.query_params['currentPage']
-        serializer = CatalogSerializer(instance=queryset, many=True)
-        return Response({'items': serializer.data, "currentPage": int(current_page), "lastPage": 10})
+        serializer = CatalogSerializer(page, many=True)
+        count_objects = len(queryset)
+        if count_objects % 20 > 0:
+            count_pages = count_objects // 20 + 1
+        else:
+            count_pages = count_objects // 20
+        return Response({'items': serializer.data, "currentPage": int(current_page), "lastPage": count_pages})
 
+class SaleProductAPIView(ListAPIView):
+    queryset = Product.objects.all()
+    serializer_class = PopularProductSerializer
+    permission_classes = [IsAuthenticatedOrReadOnly]
+    pagination_class = CustomPagination
+    def get(self, request, *args, **kwargs):
+        queryset = Product.objects.filter(sale=True)
+        page = self.paginate_queryset(queryset)
+        current_page = request.query_params['currentPage']
+        serializer = CatalogSerializer(page, many=True)
+        count_objects = len(queryset)
+        if count_objects % 20 > 0:
+            count_pages = count_objects // 20 + 1
+        else:
+            count_pages = count_objects // 20
+        return Response({'items': serializer.data, "currentPage": int(current_page), "lastPage": count_pages})
 class CategoryProduct(ListAPIView):
     queryset = Category.objects.all()
     serializer_class = CategorySerializer

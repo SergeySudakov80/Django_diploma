@@ -35,7 +35,6 @@ class SpecificationsInLine(admin.StackedInline):
 @admin.register(Product)
 class ProductAdmin(admin.ModelAdmin):
     inlines = [
-        ProductReviewsInLine,
         ProductImagesInLine,
         SpecificationsInLine,
     ]
