@@ -43,9 +43,6 @@ from orders.views import (
     BasketAPIView,
 )
 
-# router = routers.DefaultRouter()
-# router.register("", UserRegistrationViewSet)
-
 urlpatterns = [
     path('admin/', admin.site.urls),
     path("", include('frontend.urls')),
@@ -66,6 +63,6 @@ urlpatterns = [
     path('api/product/<int:id>/reviews', ProductReviewsAPIView.as_view()),
     path('api/tags', TagsAPIView.as_view()),
     path('api/basket', BasketAPIView.as_view())
-    #path('api/', include('shopapp.urls')),
+
 ]
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
