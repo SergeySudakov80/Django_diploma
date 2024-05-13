@@ -8,11 +8,12 @@ from django.contrib import admin
 from shopapp.models import Product, ProductImages, PruductRevies, Tag
 from .models import Profile, Avatar
 from shopapp.models import Category, SubCategory, ImageCategory, ImageSubCategory, ProductSpecifications
-
+from orders.models import DeliveryPrice
 
 admin.site.register(Profile)
 admin.site.register(User)
 admin.site.register(Avatar)
+admin.site.register(DeliveryPrice)
 
 @admin.register(Tag)
 class Tags(admin.ModelAdmin):

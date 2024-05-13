@@ -140,7 +140,7 @@ REST_FRAMEWORK = {
         'django_filters.rest_framework.DjangoFilterBackend',
     ],
 }
-APPEND_SLASH = False
+
 AUTH_USER_MODEL = 'users.User'
 
 

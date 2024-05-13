@@ -41,6 +41,9 @@ from shopapp.views import (
 )
 from orders.views import (
     BasketAPIView,
+    CreateOrdersAPIView,
+    DetailOrderAPIView,
+
 )
 
 urlpatterns = [
@@ -62,7 +65,10 @@ urlpatterns = [
     path('api/product/<int:id>', ProductDetailAPIView.as_view()),
     path('api/product/<int:id>/reviews', ProductReviewsAPIView.as_view()),
     path('api/tags', TagsAPIView.as_view()),
-    path('api/basket', BasketAPIView.as_view())
+    path('api/basket', BasketAPIView.as_view()),
+    path('api/orders', CreateOrdersAPIView.as_view()),
+    path('api/order/<int:id>', DetailOrderAPIView.as_view()),
+    path('api/orders/<int:id>', DetailOrderAPIView.as_view()),
 
 ]
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
