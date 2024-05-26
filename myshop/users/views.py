@@ -24,10 +24,11 @@ class UserRegistrationView(CreateAPIView):
     """
     serializer_class = UserSerializer
     permission_classes = [AllowAny]
+
     def post(self, request, *args, **kwargs):
         if list(request.data.values()) == ['']:
             request_data = self.request.data.copy()
-            res_request_data = json.loads(list(request_data.keys())[0].replace("'",'"'))
+            res_request_data = json.loads(list(request_data.keys())[0].replace("'", '"'))
             res_request_data['login'] = res_request_data['username']
             serializer = self.get_serializer(data=res_request_data)
             if serializer.is_valid():
@@ -38,12 +39,15 @@ class UserRegistrationView(CreateAPIView):
             if serializer.is_valid():
                 serializer.save()
             return Response(request.data)
+
+
 class UserLoginView(APIView):
     """
         Класс для аутентификации пользователя.
         На входе получаем username, pasword.
     """
     serializer_class = LoginSerializer
+
     def post(self, request, *args, **kwargs):
         if list(request.data.values()) == ['']:
             request_data = self.request.data.copy()
@@ -64,14 +68,19 @@ class UserLoginView(APIView):
                 return Response(status=status.HTTP_200_OK)
             return Response(status=status.HTTP_200_OK)
         return Response(status=status.HTTP_200_OK)
+
+
 class UserLogoutView(APIView):
     """
         Класс для выхода пользователя из аккаунта.
     """
     permission_classes = [IsAuthenticated]
+
     def post(self, request):
         logout(request)
         return redirect('login')
+
+
 class UserProfileAPIView(APIView):
     """
         Класс для работы с профилем пользователя.
@@ -82,11 +91,13 @@ class UserProfileAPIView(APIView):
     queryset = Profile.objects.all()
     serializer_class = ProfileSerializer
     permission_classes = [IsAuthenticated]
+
     def get(self, request, *args, **kwargs):
         user = self.request.user.id
         profile = Profile.objects.get(id=user)
         serializer = ProfileSerializer(instance=profile)
         return Response(serializer.data)
+
     def post(self, request, *args, **kwargs):
         data = request.data
         user = self.request.user.id
@@ -96,6 +107,8 @@ class UserProfileAPIView(APIView):
             serializer.save()
             return Response({"msg": "Profile Updated"}, status=200)
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+
 class UserAvatarAPIView(UpdateAPIView):
     """
         Класс выполняющий сохранение аватара пользователя в БД
@@ -104,8 +117,10 @@ class UserAvatarAPIView(UpdateAPIView):
     queryset = Profile.objects.all()
     serializer_class = ProfileUpdateSerializer
     permission_classes = [IsAuthenticated]
+
     def get(self):
         return self.request.user.profile
+
     def post(self, request, *args, **kwargs):
         size_file = request.FILES['avatar'].size
         user = self.request.user.id
@@ -119,6 +134,8 @@ class UserAvatarAPIView(UpdateAPIView):
             avatar.save()
             return Response(status=status.HTTP_200_OK)
         return Response(status=status.HTTP_400_BAD_REQUEST)
+
+
 class UserChangePasswordAPIView(RetrieveUpdateAPIView):
     """
         Класс выполняющий изменение пароля пользователя.
@@ -126,8 +143,10 @@ class UserChangePasswordAPIView(RetrieveUpdateAPIView):
     queryset = User.objects.all()
     serializer_class = ChangePasswordSerializer
     permission_classes = [IsAuthenticated]
+
     def get_object(self):
         return self.request.user
+
     def post(self, request, *args, **kwargs):
         data = request.data
         data['password'] = data['currentPassword']

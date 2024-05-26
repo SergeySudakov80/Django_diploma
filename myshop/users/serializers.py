@@ -1,17 +1,18 @@
-from django.contrib.auth import authenticate
-from django.contrib.auth.password_validation import validate_password
 from rest_framework import serializers
 from rest_framework.serializers import ModelSerializer
 from .models import Profile, User, Avatar
+
 
 class UserSerializer(ModelSerializer):
     """
         Запись нового пользователя в БД.
     """
+
     class Meta:
         model = User
         fields = ['name', 'login', 'password']
         extra_kwargs = {'password': {'write_only': True}}
+
     def create(self, validated_data):
         user = User.objects.create_user(
             name=validated_data['name'],
@@ -22,30 +23,40 @@ class UserSerializer(ModelSerializer):
         user.set_password(validated_data['password'])
         user.save()
         return User
+
+
 class LoginSerializer(ModelSerializer):
     """
         Получение данных пользователя из БД.
     """
     username = serializers.CharField(max_length=50)
     password = serializers.CharField(max_length=50)
+
     class Meta:
         model = User
         fields = ['username', 'password']
+
+
 class ProfileUpdateSerializer(serializers.ModelSerializer):
     """
         Изменение данных профиля пользователя в БД.
     """
     fullName = serializers.CharField(max_length=50)
     phone = serializers.IntegerField()
+
     class Meta:
         model = Profile
         fields = 'fullName', 'email', 'phone',
+
+
     def update(self, instance, validated_data):
         instance.fullName = validated_data.get('fullName', instance.fullName)
         instance.email = validated_data.get('email', instance.email)
         instance.phone = validated_data.get('phone', instance.phone)
         instance.save()
         return instance
+
+
 class ChangePasswordSerializer(serializers.ModelSerializer):
     """
         Изменение пароля пользователя.
@@ -53,16 +64,21 @@ class ChangePasswordSerializer(serializers.ModelSerializer):
     currentPassword = serializers.CharField(required=True)
     newPassword = serializers.CharField(required=True)
     password = serializers.CharField(required=True)
+
     class Meta:
         model = User
         fields = 'password', 'currentPassword', 'newPassword',
+
     def update(self, instance, validated_data):
         instance[0].set_password(validated_data['newPassword'])
         return instance
+
+
 class ProfileSerializer(ModelSerializer):
     """
         Получение всех данных профиля пользователя.
     """
+
     def to_representation(self, instance):
         avatar = Avatar.objects.filter(pk=instance.id).values()[0]
         return {
@@ -74,6 +90,7 @@ class ProfileSerializer(ModelSerializer):
                 'alt': avatar['alt'],
             },
         }
+
     class Meta:
         model = Profile
         fields = 'fullName', 'email', 'phone', 'avatar',

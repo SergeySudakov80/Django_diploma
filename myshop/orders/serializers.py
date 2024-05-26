@@ -1,40 +1,45 @@
 from rest_framework import serializers
-
-from myshop import settings
-from shopapp.models import ProductImages, Product
-from shopapp.serializers import CatalogSerializer, ProductSerializer, PopularProductSerializer
+from shopapp.serializers import CatalogSerializer
 from orders.models import Basket, BasketProducts, Orders
+
+
 class BasketSerializer(serializers.ModelSerializer):
-    images = serializers.SerializerMethodField()
+    """
+        Сериализатор, отвечающий за получение корзины из БД
+    """
     class Meta:
         model = Basket
-        fields = ('__all__')
+        fields = '__all__'
+
     def to_representation(self, instance):
+        """
+            Изменение количества товара в корзине.
+
+        """
         data = CatalogSerializer(instance.product).data
         data['count'] = instance.quantity
-        data['price'] = instance.product.price * instance.quantity
         return data
 
+
 class OrderSerializer(serializers.ModelSerializer):
+    """
+        Сериализатор для получения заказа из БД.
+    """
+    products = serializers.SerializerMethodField()
+    totalCost = serializers.SerializerMethodField()
+
     class Meta:
         model = Orders
-        fields = ('__all__')
-    def to_representation(self, instance):
-        profile = instance.full_name
-        products = BasketProducts.objects.filter(basket_id=instance.basket.id)
-        print(instance.full_name_id)
-        data = {
-            'id': instance.pk,
-            'createdAt': instance.createdAt,
-            'fullName': profile.fullName,
-            'email': profile.email,
-            'phone': profile.phone,
-            'deliveryType': instance.deliveryType,
-            'paymentType': instance.paymentType,
-            'totalCost': instance.totalCost,
-            'status': instance.status,
-            'city': instance.city,
-            'address': instance.address,
-            'products': BasketSerializer(products, many=True).data
-        }
-        return data
+        fields = '__all__'
+
+    @staticmethod
+    def get_products(obj):
+        """
+            Получения всех товаров из корзины.
+        """
+        products = BasketProducts.objects.filter(basket__orders=obj)
+        return BasketSerializer(products, many=True).data
+
+    @staticmethod
+    def get_totalCost(obj):
+        return obj.totalCost

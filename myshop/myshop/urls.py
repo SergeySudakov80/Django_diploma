@@ -17,8 +17,6 @@ Including another URLconf
 from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import path, include
-from rest_framework import routers
-
 from myshop import settings
 from users.views import (
     UserRegistrationView,
@@ -43,6 +41,7 @@ from orders.views import (
     BasketAPIView,
     CreateOrdersAPIView,
     DetailOrderAPIView,
+    PaymentAPIView,
 
 )
 
@@ -68,7 +67,6 @@ urlpatterns = [
     path('api/basket', BasketAPIView.as_view()),
     path('api/orders', CreateOrdersAPIView.as_view()),
     path('api/order/<int:id>', DetailOrderAPIView.as_view()),
-    path('api/orders/<int:id>', DetailOrderAPIView.as_view()),
-
+    path('api/payment/<int:id>', PaymentAPIView.as_view()),
 ]
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
