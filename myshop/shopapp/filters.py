@@ -1,9 +1,11 @@
-from django_filters import FilterSet,  AllValuesFilter, NumberFilter, BooleanFilter
 from .models import Product
 from django_filters import rest_framework as filters
-from rest_framework.filters import SearchFilter
+
 
 class ProductFilter(filters.FilterSet):
+    """
+        Класс фильтрации по заданным параметрам.
+    """
     def filter_queryset(self, queryset, *args, **kwargs):
         data_request = self.request.query_params
         minprice = int(data_request['filter[minPrice]'])
@@ -51,4 +53,3 @@ class ProductFilter(filters.FilterSet):
     class Meta:
         model = Product
         fields = ['title', 'price']
-

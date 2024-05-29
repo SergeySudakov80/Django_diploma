@@ -17,8 +17,6 @@ Including another URLconf
 from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import path, include
-from rest_framework import routers
-
 from myshop import settings
 from users.views import (
     UserRegistrationView,
@@ -37,10 +35,15 @@ from shopapp.views import (
     TagsAPIView,
     ProductDetailAPIView,
     ProductReviewsAPIView,
+    SaleProductAPIView,
 )
+from orders.views import (
+    BasketAPIView,
+    CreateOrdersAPIView,
+    DetailOrderAPIView,
+    PaymentAPIView,
 
-# router = routers.DefaultRouter()
-# router.register("", UserRegistrationViewSet)
+)
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -54,11 +57,16 @@ urlpatterns = [
     path('api/categories', CategoryProduct.as_view()),
     path('api/catalog', CatalogAPIView.as_view()),
     path('api/banners', BannersAPIView.as_view()),
+    path('api/sale', SaleProductAPIView.as_view()),
+    path('api/sales', SaleProductAPIView.as_view()),
     path('api/products/popular', PopularAPIView.as_view()),
     path('api/products/limited', LimitedAPIView.as_view()),
     path('api/product/<int:id>', ProductDetailAPIView.as_view()),
     path('api/product/<int:id>/reviews', ProductReviewsAPIView.as_view()),
     path('api/tags', TagsAPIView.as_view()),
-    #path('api/', include('shopapp.urls')),
+    path('api/basket', BasketAPIView.as_view()),
+    path('api/orders', CreateOrdersAPIView.as_view()),
+    path('api/order/<int:id>', DetailOrderAPIView.as_view()),
+    path('api/payment/<int:id>', PaymentAPIView.as_view()),
 ]
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
