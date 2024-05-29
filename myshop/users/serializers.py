@@ -1,5 +1,7 @@
 from rest_framework import serializers
 from rest_framework.serializers import ModelSerializer
+
+from myshop import settings
 from .models import Profile, User, Avatar
 
 
@@ -86,7 +88,7 @@ class ProfileSerializer(ModelSerializer):
             'email': instance.email,
             'phone': instance.phone,
             'avatar': {
-                'src': 'http://127.0.0.1:8000/users/' + avatar['src'],
+                'src': settings.MEDIA_URL + avatar['src'],
                 'alt': avatar['alt'],
             },
         }
