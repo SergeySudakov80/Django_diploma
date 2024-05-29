@@ -101,7 +101,7 @@ class UserProfileAPIView(APIView):
     def post(self, request, *args, **kwargs):
         data = request.data
         user = self.request.user.id
-        profile = Profile.objects.get(id=user)
+        profile = Profile.objects.get(user_id=user)
         serializer = ProfileUpdateSerializer(profile, data=data)
         if serializer.is_valid():
             serializer.save()
