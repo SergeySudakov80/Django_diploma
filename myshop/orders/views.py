@@ -78,6 +78,14 @@ class CreateOrdersAPIView(CreateAPIView):
     serializer_class = OrderSerializer
     permission_classes = [AllowAny]
 
+    def get(self, request):
+        """
+            Получение истории заказов покупателя.
+        """
+        orders = Orders.objects.filter(basket__user=request.user.id)
+        serializer = OrderSerializer(orders, many=True)
+        return Response(serializer.data)
+
     def post(self, request, *args, **kwargs):
         delivery = DeliveryPrice.objects.all().values()[0]
         totalCost = sum(float(i['price']) * i['count'] for i in request.data)
@@ -159,6 +167,7 @@ class PaymentAPIView(ListCreateAPIView):
         В случае корректности всех данных, происходит оплата, и изменение остатка товара на складе.
         Так же очищается корзина покупателя (но не удаляется, для последующих покупок).
     """
+
     queryset = Payment.objects.all()
     permission_classes = [IsAuthenticated]
 
