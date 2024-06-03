@@ -18,6 +18,7 @@ from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import path, include
 from myshop import settings
+from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
 from users.views import (
     UserRegistrationView,
     UserProfileAPIView,
@@ -48,6 +49,8 @@ from orders.views import (
 urlpatterns = [
     path('admin/', admin.site.urls),
     path("", include('frontend.urls')),
+    path('api/schema/', SpectacularAPIView.as_view(), name='schema'),
+    path('api/schema/swagger', SpectacularSwaggerView.as_view(url_name='schema'), name='swagger'),
     path('api/sign-up', UserRegistrationView.as_view()),
     path('api/sign-in', UserLoginView.as_view(), name='login'),
     path('api/sign-out', UserLogoutView.as_view()),
