@@ -3,13 +3,12 @@ from django.contrib import admin
 from shopapp.models import Product, ProductImages, PruductRevies, Tag
 from .models import Profile, Avatar
 from shopapp.models import Category, SubCategory, ImageCategory, ImageSubCategory, ProductSpecifications
-from orders.models import DeliveryPrice, Orders
+from orders.models import DeliveryPrice, Orders, OrderProducts
 
 admin.site.register(Profile)
 admin.site.register(User)
 admin.site.register(Avatar)
 admin.site.register(DeliveryPrice)
-admin.site.register(Orders)
 
 
 @admin.register(Tag)
@@ -41,12 +40,19 @@ class SpecificationsInLine(admin.StackedInline):
     model = ProductSpecifications
 
 
+class DeliveryPriceInLine(admin.StackedInline):
+    model = DeliveryPrice
+
+
 @admin.register(Product)
 class ProductAdmin(admin.ModelAdmin):
     inlines = [
         ProductImagesInLine,
         SpecificationsInLine,
     ]
+    list_display = 'id', 'title', 'price', 'count', 'rating', 'category'
+    list_display_links = 'title',
+    search_fields = 'title',
 
 
 @admin.register(Category)
@@ -62,3 +68,14 @@ class SubCategoryAdmin(admin.ModelAdmin):
     inlines = [
         ImageSubCategoryInLine,
     ]
+
+
+@admin.register(Orders)
+class OrdersAdmin(admin.ModelAdmin):
+    list_display = 'id', 'address', 'status', 'deliveryType', 'paymentError', 'createdAt',
+
+
+@admin.register(OrderProducts)
+class ProductOrdersInLine(admin.ModelAdmin):
+    list_display = 'product', 'count', 'order_id',
+    list_filter = 'order_id',

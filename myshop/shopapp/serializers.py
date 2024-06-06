@@ -21,7 +21,6 @@ class ProductSerializer(serializers.ModelSerializer):
     images = serializers.SerializerMethodField()
     tags = serializers.SerializerMethodField()
     reviews = serializers.SerializerMethodField()
-    rating = serializers.DecimalField(max_digits=1, decimal_places=1)
     specifications = serializers.SerializerMethodField()
 
     class Meta:

@@ -105,16 +105,6 @@ class Product(models.Model):
     preview = models.ImageField(null=True, blank=True, upload_to=product_preview_directory_path)
     tags = models.ManyToManyField(Tag)
 
-    def get_rating(self):
-        reviews = PruductRevies.objects.filter(product_id=self.pk).values_list(
-            'rate', flat=True
-        )
-        if reviews.count() == 0:
-            rating = 0
-            return rating
-        rating = sum(reviews) / reviews.count()
-        return rating
-
     def __str__(self):
         return self.title
 
@@ -133,8 +123,8 @@ class PruductRevies(models.Model):
         Модель отзывов о товаре
     """
     product = models.ForeignKey(Product, on_delete=models.CASCADE, null=True, related_name='reviews')
-    author = models.ForeignKey(Profile, on_delete=models.CASCADE, related_name='revies')
-    email = models.ForeignKey(User, on_delete=models.CASCADE)
+    author = models.CharField(max_length=50)
+    email = models.EmailField()
     text = models.TextField(null=False, blank=True)
     rate = models.PositiveSmallIntegerField(validators=[MaxValueValidator(5)])
     date = models.DateTimeField(auto_now=True)

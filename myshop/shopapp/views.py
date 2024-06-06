@@ -115,7 +115,7 @@ class PopularAPIView(ListAPIView):
     serializer_class = ProductSerializer
 
     def get(self, request, *args, **kwargs):
-        popular = Product.objects.filter(count_sold__gte=1)
+        popular = Product.objects.filter(rating__gte=4)
         serializer = ProductSerializer(instance=popular, many=True)
         return Response(serializer.data)
 
@@ -128,7 +128,7 @@ class LimitedAPIView(ListAPIView):
     serializer_class = ProductSerializer
 
     def get(self, request, *args, **kwargs):
-        limited = Product.objects.filter(is_limited=True)
+        limited = Product.objects.filter(count__lte=5)
         serializer = ProductSerializer(instance=limited, many=True)
         return Response(serializer.data)
 
@@ -157,13 +157,22 @@ class ProductReviewsAPIView(ListCreateAPIView):
     def post(self, request, *args, **kwargs):
         user = self.request.user.pk
         profile = Profile.objects.get(id=user)
-        reviews = PruductRevies.objects.update_or_create(
-            author_id=profile.pk,
-            email_id=profile.pk,
+        review = PruductRevies.objects.create(
+            author=profile.fullName,
+            email=profile.email,
             rate=request.data['rate'],
             product_id=self.kwargs['id'],
             text=request.data['text'],
         )
+        product = Product.objects.get(id=self.kwargs['id'])
+        reviews = PruductRevies.objects.filter(product=product.id)
+        sum_rate = 0
+        for rate in reviews.values():
+            sum_rate += rate['rate']
+        res_rate = sum_rate / len(reviews.values())
+        rating = round(res_rate, 2)
+        product.rating = rating
+        product.save()
         data = PruductRevies.objects.filter(id=self.kwargs['id'])
         return Response(data.values())
 

@@ -42,7 +42,6 @@ from orders.views import (
     CreateOrdersAPIView,
     DetailOrderAPIView,
     PaymentAPIView,
-
 )
 
 urlpatterns = [

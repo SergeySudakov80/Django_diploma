@@ -1,8 +1,7 @@
 import datetime
 import random
-
 from rest_framework.response import Response
-from .models import Basket, BasketProducts, Orders, DeliveryPrice, Payment
+from .models import Basket, BasketProducts, Orders, OrderProducts, DeliveryPrice, Payment
 from rest_framework.generics import ListCreateAPIView, CreateAPIView
 from rest_framework.permissions import IsAuthenticated, AllowAny
 from shopapp.models import Product
@@ -103,6 +102,7 @@ class CreateOrdersAPIView(CreateAPIView):
                 basket_id=basket.values()[0]['id'],
                 totalCost=totalCost,
             )
+
             return Response({'orderId': order.pk})
         else:
             basket = Basket.objects.get(id=self.request.user.basket.id)
@@ -203,6 +203,11 @@ class PaymentAPIView(ListCreateAPIView):
                 return Response({'error': 'Недостаточно товара на складе'})
             product.count -= basket_product.quantity
             product.save()
+            OrderProducts.objects.create(
+                order_id=order.id,
+                product_id=product.id,
+                count=basket_product.quantity,
+            )
         basket_products.delete()
         order = Orders.objects.get(id=kwargs['id'])
         payment = Payment.objects.create(

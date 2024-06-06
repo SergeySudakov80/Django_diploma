@@ -1,6 +1,5 @@
 from rest_framework import serializers
 from rest_framework.serializers import ModelSerializer
-
 from myshop import settings
 from .models import Profile, User, Avatar
 
