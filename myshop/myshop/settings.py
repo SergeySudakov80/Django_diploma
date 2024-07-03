@@ -47,6 +47,7 @@ INSTALLED_APPS = [
     'rest_framework',
     'rest_framework.authtoken',
     'drf_spectacular',
+    'django_cleanup.apps.CleanupConfig',
     'django_filters',
     'shopapp.apps.ShopappConfig',
     'users.apps.UsersConfig',

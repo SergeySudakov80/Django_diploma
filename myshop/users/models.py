@@ -33,4 +33,4 @@ class Avatar(models.Model):
     src = models.ImageField(max_length=50)
     alt = models.CharField(max_length=50)
     image = models.ImageField(null=True, blank=True, upload_to=user_avatar_directory_path)
-    profile = models.OneToOneField(Profile, null=True, related_name='avatar', on_delete=models.Count)
+    profile = models.OneToOneField(Profile, null=True, related_name='avatar', on_delete=models.CASCADE)

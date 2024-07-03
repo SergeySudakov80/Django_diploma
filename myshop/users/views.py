@@ -31,13 +31,21 @@ class UserRegistrationView(CreateAPIView):
             res_request_data = json.loads(list(request_data.keys())[0].replace("'", '"'))
             res_request_data['login'] = res_request_data['username']
             serializer = self.get_serializer(data=res_request_data)
+
             if serializer.is_valid():
                 serializer.save()
+                user = authenticate(
+                    username=res_request_data['username'],
+                    password=res_request_data['password'],
+                )
+                print(res_request_data)
+                login(request, user)
             return Response(request.data)
         else:
             serializer = self.get_serializer(data=request.data)
             if serializer.is_valid():
                 serializer.save()
+
             return Response(request.data)
 
 
